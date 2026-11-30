@@ -5,15 +5,15 @@
     <link>https://kael-odin.github.io/awesome-academic-research-skills/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 10:28:09 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 11:39:54 +0000</lastBuildDate>
     <atom:link href="https://kael-odin.github.io/awesome-academic-research-skills/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>ZehChou/cn-economics-thesis-workflow-skill (103★, +2/7d)</title>
+      <title>ZehChou/cn-economics-thesis-workflow-skill (104★, +1/7d)</title>
       <link>https://github.com/ZehChou/cn-economics-thesis-workflow-skill</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#ZehChou/cn-economics-thesis-workflow-skill</guid>
       <description>交互式中文经济学实证论文自动化工作流 — 从选题到排版成文的全流程 Skill</description>
       <category>Discipline Specific</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
       <title>xingtaxueshu/literature-review-skills (100★, +0/7d)</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#xingtaxueshu/literature-review-skills</guid>
       <description>五个开源文献综述 agent skills：问题提炼、综述模块、方法比较、矛盾梳理、研究空白发现 | Five open agent skills for literature reviews: question refinement, review modules, method comparison, contradiction mapping, research gap discovery</description>
       <category>Literature Review</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
       <title>qinyan-ai/qinyan-academic-skills (100★, +0/7d)</title>
@@ -29,63 +29,63 @@
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#qinyan-ai/qinyan-academic-skills</guid>
       <description>沁言学术skills库</description>
       <category>General Research</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
-      <title>Imbad0202/academic-research-skills (58,980★, +937/7d)</title>
-      <link>https://github.com/Imbad0202/academic-research-skills</link>
-      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Imbad0202/academic-research-skills</guid>
-      <description>Academic Research Skills for Claude Code: research → write → review → revise → finalize</description>
-      <category>Paper Writing</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
-    </item>
-    <item>
-      <title>Yuan1z0825/nature-skills (55,455★, +936/7d)</title>
+      <title>Yuan1z0825/nature-skills (55,590★, +917/7d)</title>
       <link>https://github.com/Yuan1z0825/nature-skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Yuan1z0825/nature-skills</guid>
       <description>符合nature论文学术表达和科研绘图的Skill</description>
       <category>Discipline Specific</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
-      <title>AIScientists-Dev/academic-humanizer (6,651★, +822/7d)</title>
-      <link>https://github.com/AIScientists-Dev/academic-humanizer</link>
-      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#AIScientists-Dev/academic-humanizer</guid>
-      <description>Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly voice and tying claims to evidence. A skill for Claude Code, Codex, and MorphMind.</description>
+      <title>Imbad0202/academic-research-skills (59,102★, +906/7d)</title>
+      <link>https://github.com/Imbad0202/academic-research-skills</link>
+      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Imbad0202/academic-research-skills</guid>
+      <description>Academic Research Skills for Claude Code: research → write → review → revise → finalize</description>
       <category>Paper Writing</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
-      <title>K-Dense-AI/scientific-agent-skills (58,885★, +812/7d)</title>
+      <title>K-Dense-AI/scientific-agent-skills (59,014★, +842/7d)</title>
       <link>https://github.com/K-Dense-AI/scientific-agent-skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#K-Dense-AI/scientific-agent-skills</guid>
       <description>Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biolo…</description>
       <category>Discipline Specific</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
-      <title>HKUSTDial/Supervisor-Skills (13,846★, +638/7d)</title>
+      <title>AIScientists-Dev/academic-humanizer (6,754★, +825/7d)</title>
+      <link>https://github.com/AIScientists-Dev/academic-humanizer</link>
+      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#AIScientists-Dev/academic-humanizer</guid>
+      <description>Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly voice and tying claims to evidence. A skill for Claude Code, Codex, and MorphMind.</description>
+      <category>Paper Writing</category>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
+    </item>
+    <item>
+      <title>HKUSTDial/Supervisor-Skills (13,927★, +589/7d)</title>
       <link>https://github.com/HKUSTDial/Supervisor-Skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#HKUSTDial/Supervisor-Skills</guid>
       <description>将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。</description>
       <category>Discipline Specific</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
-      <title>wanshuiyin/Auto-claude-code-research-in-sleep (20,075★, +506/7d)</title>
+      <title>wanshuiyin/Auto-claude-code-research-in-sleep (20,158★, +517/7d)</title>
       <link>https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#wanshuiyin/Auto-claude-code-research-in-sleep</guid>
       <description>ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works w…</description>
       <category>General Research</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
     <item>
-      <title>Adkid-Zephyr/anti-defensive-writing-Skill (7,480★, +479/7d)</title>
+      <title>Adkid-Zephyr/anti-defensive-writing-Skill (7,545★, +471/7d)</title>
       <link>https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Adkid-Zephyr/anti-defensive-writing-Skill</guid>
       <description>极致轻量｜阻止论文的防御性写作 | Anti-defensive writing for academic papers — 学术写作原则 Skill + prompt pack (CN/EN)</description>
       <category>Paper Writing</category>
-      <pubDate>Sun, 29 Nov 2026 10:28:09 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 11:39:54 +0000</pubDate>
     </item>
   </channel>
 </rss>
