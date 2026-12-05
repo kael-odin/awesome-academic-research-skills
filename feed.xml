@@ -5,39 +5,39 @@
     <link>https://kael-odin.github.io/awesome-academic-research-skills/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 03:15:57 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 10:45:55 +0000</lastBuildDate>
     <atom:link href="https://kael-odin.github.io/awesome-academic-research-skills/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>papersgpt/papersgpt-for-zotero (2,726★, +2/7d)</title>
+      <title>papersgpt/papersgpt-for-zotero (2,728★, +2/7d)</title>
       <link>https://github.com/papersgpt/papersgpt-for-zotero</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#papersgpt/papersgpt-for-zotero</guid>
       <description>AI research agent for Zotero — Deep Research, chat with PDFs, whole-library search, literature review, AutoPilot. 30+ LLMs or fully local. MCP server built in.</description>
       <category>Literature Review</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
-      <title>FeijiangHan/PaperForge (894★, +6/7d)</title>
+      <title>FeijiangHan/PaperForge (900★, +6/7d)</title>
       <link>https://github.com/FeijiangHan/PaperForge</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#FeijiangHan/PaperForge</guid>
       <description>An active paper-reading skill that reconstructs author reasoning, explains methods mechanistically, stress-tests assumptions, and generates follow-up research ideas. （用AI读论文两年半，我认为最好用的prompt）</description>
       <category>General Research</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
-      <title>Johnson-Durui/ApexCluster (327★, +0/7d)</title>
+      <title>Johnson-Durui/ApexCluster (331★, +4/7d)</title>
       <link>https://github.com/Johnson-Durui/ApexCluster</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Johnson-Durui/ApexCluster</guid>
       <description>旗舰级 6 大厂商多 Agent 集群：自动场景路由（Claude Design / Astra 6.2 Max + Claude Science）、Fabel 快速编排、GrokBot/Muse 一键部署直聊、小模型去重直答与 14 项内置开源 Skills | 6-lab multi-agent workbench: auto design/academic routing, Fabel o…</description>
       <category>Discipline Specific</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
-      <title>XXiaer/source-first (117★, +11/7d)</title>
+      <title>XXiaer/source-first (121★, +4/7d)</title>
       <link>https://github.com/XXiaer/source-first</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#XXiaer/source-first</guid>
       <description>避免重复造轮子，先有出处 (source-first)：动手之前先找依据的 AI Agent Skill（文献检索与项目查重）</description>
       <category>Literature Review</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
       <title>qinyan-ai/qinyan-academic-skills (101★, +0/7d)</title>
@@ -45,47 +45,47 @@
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#qinyan-ai/qinyan-academic-skills</guid>
       <description>沁言学术skills库</description>
       <category>General Research</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
-      <title>K-Dense-AI/scientific-agent-skills (59,473★, +823/7d)</title>
+      <title>K-Dense-AI/scientific-agent-skills (59,615★, +869/7d)</title>
       <link>https://github.com/K-Dense-AI/scientific-agent-skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#K-Dense-AI/scientific-agent-skills</guid>
       <description>Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biolo…</description>
       <category>Discipline Specific</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
-      <title>Imbad0202/academic-research-skills (59,571★, +788/7d)</title>
-      <link>https://github.com/Imbad0202/academic-research-skills</link>
-      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Imbad0202/academic-research-skills</guid>
-      <description>Academic Research Skills for Claude Code: research → write → review → revise → finalize</description>
-      <category>Paper Writing</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
-    </item>
-    <item>
-      <title>Yuan1z0825/nature-skills (56,066★, +783/7d)</title>
+      <title>Yuan1z0825/nature-skills (56,198★, +829/7d)</title>
       <link>https://github.com/Yuan1z0825/nature-skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Yuan1z0825/nature-skills</guid>
       <description>符合nature论文学术表达和科研绘图的Skill</description>
       <category>Discipline Specific</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
-      <title>AIScientists-Dev/academic-humanizer (7,104★, +669/7d)</title>
+      <title>Imbad0202/academic-research-skills (59,691★, +791/7d)</title>
+      <link>https://github.com/Imbad0202/academic-research-skills</link>
+      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Imbad0202/academic-research-skills</guid>
+      <description>Academic Research Skills for Claude Code: research → write → review → revise → finalize</description>
+      <category>Paper Writing</category>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>AIScientists-Dev/academic-humanizer (7,164★, +613/7d)</title>
       <link>https://github.com/AIScientists-Dev/academic-humanizer</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#AIScientists-Dev/academic-humanizer</guid>
       <description>Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly voice and tying claims to evidence. A skill for Claude Code, Codex, and MorphMind.</description>
       <category>Paper Writing</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
     <item>
-      <title>HKUSTDial/Supervisor-Skills (14,167★, +424/7d)</title>
+      <title>HKUSTDial/Supervisor-Skills (14,237★, +446/7d)</title>
       <link>https://github.com/HKUSTDial/Supervisor-Skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#HKUSTDial/Supervisor-Skills</guid>
       <description>将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。</description>
       <category>Discipline Specific</category>
-      <pubDate>Fri, 04 Dec 2026 03:15:57 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:45:55 +0000</pubDate>
     </item>
   </channel>
 </rss>
