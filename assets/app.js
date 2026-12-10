@@ -97,7 +97,7 @@
       methodC: "双语视图", methodCDetail: "中文优先，支持英文切换",
       shortcuts: "快捷键：/ 搜索 · t 主题 · l 语言 · v 视图 · f 收藏 · Esc 关闭",
       // stat strip
-      statTotalStars: "总 Stars", statAvgStars: "平均 Stars", statNet7d: "近 7d 净增",
+      statTotalStars: "总 Stars", statAvgStars: "平均 Stars", statNet7d: "Stars 增量合计（周期可能不同）",
       statHotRepo: "最热仓库", statCats: "分类分布",
       // quick filters
       qfHot: "🔥 热门上升", qfCite: "✓ 引用核验", qfSkills: "📦 含 SKILL.md", qfActive: "✨ 排除停更", qfReset: "↺ 重置筛选",
@@ -108,7 +108,7 @@
       drEyebrow: "收录条目",
       drDescription: "简介", drTopics: "Topics", drLanguage: "主要语言", drCreated: "创建时间",
       drPushed: "最近更新", drTrend: "趋势分", drSignals: "精准信号", drHistory: "星标历史轨迹",
-      drDelta1d: "日增量", drDelta7d: "7d 增量", drDelta30d: "30d 增量",
+      drDelta1d: "日增量", drDelta7d: "目标 7 天", drDelta30d: "目标 30 天",
       drLicense: "许可证", drForks: "Forks", drIssues: "Open Issues",
       drAgent: "适用 Agent", drOpenRepo: "在 GitHub 打开", drHomepage: "访问主页",
       drCopyMd: "复制为 Markdown", drSuggest: "推荐本仓库收录",
@@ -145,7 +145,7 @@
       methodB: "Daily update", methodBDetail: "Scheduled by GitHub Actions in UTC",
       methodC: "Bilingual view", methodCDetail: "Chinese first with English switching",
       shortcuts: "Shortcuts: / search · t theme · l language · v view · f favorites · Esc close",
-      statTotalStars: "Total Stars", statAvgStars: "Avg Stars", statNet7d: "Net 7d growth",
+      statTotalStars: "Total Stars", statAvgStars: "Avg Stars", statNet7d: "Star gains (intervals may vary)",
       statHotRepo: "Hottest repo", statCats: "Category mix",
       qfHot: "🔥 Hot 7d", qfCite: "✓ Citations verified", qfSkills: "📦 Has SKILL.md", qfActive: "✨ Active only", qfReset: "↺ Reset",
       pagePrev: "Previous", pageNext: "Next", pageJump: "Jump to page", skillsUnit: "skills",
@@ -154,7 +154,7 @@
       drEyebrow: "Entry",
       drDescription: "Description", drTopics: "Topics", drLanguage: "Language", drCreated: "Created",
       drPushed: "Last push", drTrend: "Trend score", drSignals: "Precision signals", drHistory: "Star trajectory",
-      drDelta1d: "1d delta", drDelta7d: "7d delta", drDelta30d: "30d delta",
+      drDelta1d: "1d delta", drDelta7d: "7d target", drDelta30d: "30d target",
       drLicense: "License", drForks: "Forks", drIssues: "Open issues",
       drAgent: "Target agent", drOpenRepo: "Open on GitHub", drHomepage: "Visit homepage",
       drCopyMd: "Copy as Markdown", drSuggest: "Suggest this repo",
@@ -168,6 +168,14 @@
       compareHint: "Lines are aligned by calendar date and show star growth in percent from each repo's window start.",
     },
   };
+
+  function growth(item, target) {
+    const key = `star_delta_${target}d`;
+    const span = item[key + "_days"];
+    if (span === null) return state.lang === "zh" ? "历史不足" : "Insufficient history";
+    if (span === undefined) return `+${fmt(item[key])}`;
+    return `+${fmt(item[key])}/${span}d`;
+  }
 
   const fmt = (v) => new Intl.NumberFormat(state.lang === "zh" ? "zh-CN" : "en-US").format(v || 0);
   const t = (k) => translations[state.lang][k] || k;
@@ -634,7 +642,7 @@
       return `<div class="cat-bar-row" data-cat="${esc(id)}" role="button" tabindex="0"><span>${esc(lbl)}</span><span class="cat-bar-track"><span class="cat-bar-fill" style="width:${(n / maxC * 100).toFixed(0)}%"></span></span><b>${n}</b></div>`;
     }).join("");
     const hotName = hot ? hot.repo.split("/").pop() : "-";
-    const hotDelta = hot && hot.star_delta_7d ? ` <small class="hot-delta">+${fmt(hot.star_delta_7d)}/7d</small>` : "";
+    const hotDelta = hot && hot.star_delta_7d ? ` <small class="hot-delta">${growth(hot, 7)}</small>` : "";
     c.innerHTML = `
       <div class="stat-card"><div class="sv">${fmt(totalStars)}</div><div class="sl">${t("statTotalStars")}</div></div>
       <div class="stat-card"><div class="sv">${fmt(avg)}</div><div class="sl">${t("statAvgStars")}</div></div>
@@ -676,7 +684,7 @@
       tr.dataset.repo = item.repo;
       const trendId = item.trend.id === "hot" ? "hot" : item.trend.id === "steady" ? "steady" : "rising";
       const glyph = trendId === "hot" ? "∧" : trendId === "rising" ? "↗" : "—";
-      const d7 = SAFE(item.star_delta_7d, SAFE(item.star_delta_1d, 0)) || 0;
+      const weekly = growth(item, 7);
       const topics = (item.topics || []).slice(0, 3).join(", ");
       const fav = isFav(item.repo) ? "on" : "";
       const cmp = isCompared(item.repo) ? "on" : "";
@@ -688,7 +696,7 @@
           <span class="repo-meta">${esc(item.language || "GitHub")}${topics ? " · " + esc(topics) : ""}</span>
           ${badges ? `<span class="repo-badges">${badges}</span>` : ""}
         </td>
-        <td class="stars">${fmt(item.stars)}${d7 ? `<span class="delta-chip">+${fmt(d7)}</span>` : ""}</td>
+        <td class="stars">${fmt(item.stars)}<span class="delta-chip">${weekly}</span></td>
         <td><span class="trend-mark ${trendId}"><span class="glyph">${glyph}</span><span class="label">${trendName(item)}</span></span></td>
         <td class="spark-cell">${sparkline(item.repo)}</td>
         <td><span class="category-pill">${catName(item)}</span></td>
@@ -722,7 +730,7 @@
     empty.hidden = all.length > 0;
     grid.innerHTML = "";
     items.forEach((item, idx) => {
-      const d7 = SAFE(item.star_delta_7d, SAFE(item.star_delta_1d, 0)) || 0;
+      const weekly = growth(item, 7);
       const trendId = item.trend.id === "hot" ? "hot" : item.trend.id === "steady" ? "steady" : "rising";
       const glyph = trendId === "hot" ? "∧" : trendId === "rising" ? "↗" : "—";
       const rankCls = item.rank <= 3 ? "gold" : "";
@@ -742,7 +750,7 @@
         </div>
         <a class="card-name" href="${esc(item.url)}" target="_blank" rel="noreferrer">${esc(item.repo)}</a>
         <div class="card-pills">
-          <span class="trend-mark ${trendId}"><span class="glyph">${glyph}</span><span class="label">${trendName(item)}${d7 ? " +"+fmt(d7) : ""}</span></span>
+          <span class="trend-mark ${trendId}"><span class="glyph">${glyph}</span><span class="label">${trendName(item)} ${weekly}</span></span>
           <span class="category-pill">${catName(item)}</span>
         </div>
         <div class="card-stars">${fmt(item.stars)} <small>${t("stars")}</small></div>
@@ -778,10 +786,10 @@
     toast._t = setTimeout(() => el.classList.remove("show"), 2200);
   }
   function copyAsMarkdown(item) {
-    const d7 = SAFE(item.star_delta_7d, SAFE(item.star_delta_1d, 0)) || 0;
+    const weekly = growth(item, 7);
     const cat = state.lang === "zh" ? item.category.zh : item.category.en;
     const agents = agentBadge(item);
-    const md = `| ${item.rank} | [${item.repo}](${item.url}) | ${item.stars.toLocaleString()}${d7 ? ` (+${d7})` : ""} | ${cat} | ${agents} | ${item.last_push_date || ""} |`;
+    const md = `| ${item.rank} | [${item.repo}](${item.url}) | ${item.stars.toLocaleString()} (${weekly}) | ${cat} | ${agents} | ${item.last_push_date || ""} |`;
     const fallback = () => { const ta = document.createElement("textarea"); ta.value = md; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast(t("toastCopied")); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(md).then(() => toast(t("toastCopied")), fallback);
@@ -866,9 +874,6 @@
       return;
     }
     state.repo = repo;
-    const d7 = SAFE(item.star_delta_7d, 0) || 0;
-    const d1 = SAFE(item.star_delta_1d, 0) || 0;
-    const d30 = SAFE(item.star_delta_30d, d7);
     const lic = (item.license && (item.license.name || item.license.spdx_id)) || "-";
     const topics = (item.topics || []).map((tp) => `<span class="topic-chip">${esc(tp)}</span>`).join("");
     const sigs = (item.precision_signals || []).map((s) => `<span class="sig-tag">${esc(s)}</span>`).join("");
@@ -888,8 +893,8 @@
       ${drawerBadges ? `<div class="repo-badges" style="margin:0 0 14px 0">${drawerBadges}</div>` : ""}
       <div class="stat-row">
         <div class="sb"><div class="n">${fmt(item.stars)}</div><div class="k">${t("stars")}</div></div>
-        <div class="sb"><div class="n">+${fmt(d7)}</div><div class="k">${t("drDelta7d")}</div></div>
-        <div class="sb"><div class="n">+${fmt(d30)}</div><div class="k">${t("drDelta30d")}</div></div>
+        <div class="sb"><div class="n">${growth(item, 7)}</div><div class="k">${t("drDelta7d")}</div></div>
+        <div class="sb"><div class="n">${growth(item, 30)}</div><div class="k">${t("drDelta30d")}</div></div>
         <div class="sb"><div class="n">${item.skills_count === undefined || item.skills_count === null ? "-" : fmt(item.skills_count)}</div><div class="k">${t("skillsCount")}</div></div>
       </div>
       ${drawerHistoryBlock(item.repo)}
@@ -905,7 +910,7 @@
       <div class="drawer-field"><div class="lbl">${t("drLanguage")}</div><div class="val">${esc(item.language || "-")}</div></div>
       <div class="drawer-field"><div class="lbl">${t("drCreated")}</div><div class="val">${esc(item.created_date || "-")}</div></div>
       <div class="drawer-field"><div class="lbl">${t("drPushed")}</div><div class="val">${esc(item.last_push_date || "-")}</div></div>
-      <div class="drawer-field"><div class="lbl">${t("drTrend")}</div><div class="val">${fmt(item.trend_score)} · +${fmt(d1)}/day</div></div>`;
+      <div class="drawer-field"><div class="lbl">${t("drTrend")}</div><div class="val">${fmt(item.trend_score)} · ${growth(item, 1)}</div></div>`;
     document.getElementById("drawerFoot").innerHTML = foot;
     const copyBtn = document.getElementById("copyMdBtn");
     if (copyBtn) copyBtn.addEventListener("click", () => copyAsMarkdown(item));
