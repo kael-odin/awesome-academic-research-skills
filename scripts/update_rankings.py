@@ -1128,7 +1128,6 @@ def search_repositories(
     except urllib.error.HTTPError as error:
         message = error.read().decode("utf-8", errors="replace")
         print(f"warning: search failed for {query!r}: {error.code} {message}", file=sys.stderr)
-        return items
     return [rest_to_repo(item) for item in items]
 
 
