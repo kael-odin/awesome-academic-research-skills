@@ -3,7 +3,9 @@ import re
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from unittest.mock import patch
 
+from scripts import update_rankings as updater
 from scripts.update_rankings import (
     classify_repo,
     compute_trend_score,
@@ -26,6 +28,42 @@ from scripts.update_rankings import (
 
 
 class RankingRulesTest(unittest.TestCase):
+    def test_watchers_use_subscribers_and_preserve_missing_counts(self):
+        raw = {"full_name": "example/paper-skill", "description": "Academic writing skill",
+               "stargazers_count": 200, "watchers_count": 200}
+        for count in (None, 0, 12):
+            with self.subTest(subscribers=count):
+                data = raw if count is None else dict(raw, subscribers_count=count)
+                repo = updater.rest_to_repo(data)
+                item = rank_repositories([repo])[0]
+                self.assertEqual(item["stars"], 200)
+                self.assertEqual(item["watchers"], count)
+                self.assertEqual(item_to_repo_input(item)["watchersCount"], count)
+
+    def test_search_does_not_erase_seed_subscribers(self):
+        raw = {"full_name": "example/paper-skill", "watchers_count": 200}
+        config = {"seed_repositories": [raw["full_name"]], "search_queries": ["writing"]}
+        responses = [dict(raw, subscribers_count=12), {"items": [raw]}]
+        with patch.object(updater, "github_request", side_effect=responses), patch.object(updater.time, "sleep"):
+            repos = updater.collect_repositories(config, None)
+        self.assertEqual(len(repos), 1)
+        self.assertEqual(repos[0]["watchersCount"], 12)
+
+    def test_recompute_drops_legacy_star_alias_only(self):
+        item = {"repo": "example/paper-skill", "stars": 200, "watchers": 200,
+                "description": "Academic writing skill"}
+        with patch.object(updater, "load_config", return_value={}), \
+             patch.object(updater, "load_history_snapshots", return_value={}), \
+             patch.object(updater, "load_previous_snapshot", return_value={}), \
+             patch.object(updater, "save_history_snapshot"), patch.object(updater, "write_outputs") as write, \
+             patch("sys.argv", ["update_rankings.py", "--recompute"]), patch("builtins.print"):
+            for metadata, expected in [({}, None), ({"watchers_source": "subscribers_count"}, 200)]:
+                with patch.object(updater, "load_json", return_value={"items": [item], "metadata": metadata}):
+                    updater.main()
+                output = write.call_args.args[0]
+                self.assertEqual(output["items"][0]["watchers"], expected)
+                self.assertEqual(output["metadata"]["watchers_source"], "subscribers_count")
+
     def test_accepts_academic_skill_repository(self):
         repo = {
             "nameWithOwner": "example/academic-paper-skills",
