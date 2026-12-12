@@ -739,6 +739,14 @@ def previous_stars(previous: dict[str, Any] | None) -> int | None:
     return None
 
 
+def observed_days(snapshot_item: dict[str, Any], now: datetime) -> int | None:
+    baseline = parse_datetime(snapshot_item.get("_snapshot_date"))
+    if baseline is None:
+        return None
+    days = (now.date() - baseline.date()).days
+    return days if days > 0 else None
+
+
 def compute_trend_score(
     repo: dict[str, Any],
     previous: dict[str, Any] | None,
@@ -843,6 +851,11 @@ def rank_repositories(
             if node.get("topic", {}).get("name")
         ]
 
+        # Follow the same per-repository fallback chain as the numeric deltas.
+        day_span = observed_days(previous, now) if old_stars is not None else None
+        week_span = observed_days(window_prev, now) if window_stars is not None else day_span
+        month_span = observed_days(long_prev, now) if long_stars is not None else week_span
+
         ranked_item: dict[str, Any] = {
             "rank": 0,
             "repo": name,
@@ -850,6 +863,9 @@ def rank_repositories(
             "star_delta_1d": star_delta_1d,
             "star_delta_7d": star_delta_7d,
             "star_delta_30d": star_delta_30d,
+            "star_delta_1d_days": day_span,
+            "star_delta_7d_days": week_span,
+            "star_delta_30d_days": month_span,
             "trend_score": score,
             "trend": trend,
             "category": category,
@@ -898,7 +914,8 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
 def load_previous_snapshot(path: Path = DATA_PATH) -> dict[str, Any]:
     data = load_json(path, {})
     items = data.get("items", []) if isinstance(data, dict) else []
-    return {item["repo"]: item for item in items if item.get("repo")}
+    stamp = (data.get("metadata") or {}).get("generated_at") if isinstance(data, dict) else None
+    return {item["repo"]: dict(item, _snapshot_date=stamp) for item in items if item.get("repo")}
 
 
 def _history_path(date: datetime) -> Path:
@@ -918,7 +935,9 @@ def load_history_snapshots() -> dict[str, dict[str, Any]]:
     for entry in HISTORY_DIR.glob("*.json"):
         data = load_json(entry, {})
         items = data.get("items", []) if isinstance(data, dict) else []
-        snapshots[entry.stem] = {item["repo"]: item for item in items if item.get("repo")}
+        snapshots[entry.stem] = {
+            item["repo"]: dict(item, _snapshot_date=entry.stem) for item in items if item.get("repo")
+        }
     return snapshots
 
 
@@ -1309,6 +1328,12 @@ def is_newcomer(item: dict[str, Any], window_snapshot: dict[str, Any] | None) ->
     return item["repo"] not in window_snapshot
 
 
+def weekly_growth_text(item: dict[str, Any]) -> str:
+    # Older exports lack span metadata. Explicit null means no usable baseline.
+    days = item.get("star_delta_7d_days", 7)
+    return f"+{item.get('star_delta_7d') or 0}/{days}d" if days else "历史不足"
+
+
 def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None = None) -> str:
     items = data["items"]
     metadata = data["metadata"]
@@ -1321,9 +1346,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
     rows = []
     for item in top_rows:
         repo_link = f"[{markdown_escape(item['repo'])}]({item['url']})"
-        delta_7d = item.get("star_delta_7d", 0)
-        delta_str = f"+{delta_7d}" if delta_7d else "0"
-        trend = f"{item['trend']['zh']} (7d:{delta_str})"
+        trend = f"{item['trend']['zh']} ({weekly_growth_text(item)})"
         agent = agents_to_label(item.get("agents", []))
         rows.append(
             "| {rank} | {repo} | {stars:,} | {trend} | {category} | {agent} | {desc} | {date} |".format(
@@ -1378,7 +1401,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 
 - 🔄 **每日自动更新** — GitHub Actions 每天 02:20 UTC 运行，自动搜索、过滤、排名并提交。
 - 🎯 **精准双重信号过滤** — 必须同时命中"Skill/Agent/Workflow"与"Academic/Research/Paper"信号，挡住泛 AI 项目。
-- 📈 **7 天 / 30 天趋势窗口** — 基于历史快照计算一周 Stars 增量，并展示 30 天 sparkline 趋势曲线，告别单日抖动假象。
+- 📈 **7 天 / 30 天趋势窗口** — 优先使用目标日期的快照。缺测时可能采用更早的快照或较短窗口，+50/8d 表示 8 天增加 50 Stars。
 - 🆕 **本周新收录** — 自动识别近 7 天新进入榜单的仓库。
 - 🏷️ **适用 Agent 标签** — 推断每个仓库面向 Claude Code / Codex / OpenCode / Cursor / Gemini / MCP。
 - 🌐 **双语可视化** — 中文优先，支持英文切换、搜索、分类筛选与多维度排序。
@@ -1413,7 +1436,7 @@ def render_readme(data: dict[str, Any], window_snapshot: dict[str, Any] | None =
 
 ## 使用方式
 
-1. 浏览上方榜单，优先查看 Stars、趋势（7 天增量）和分类。
+1. 浏览上方榜单，优先查看 Stars、趋势（标注实际天数）和分类。
 2. 打开 [可视化页面](https://kael-odin.github.io/awesome-academic-research-skills/) 使用搜索、分类筛选、排序和中英文切换。
 3. 机器读取请使用 [data/rankings.json](data/rankings.json) 或 [data/rankings.csv](data/rankings.csv)。
 4. 如需推荐新仓库，提交 Issue（附仓库链接和一句推荐理由）或直接 PR 修改 `config/ranking.json`。
@@ -1446,7 +1469,7 @@ python -m unittest discover -s tests -v
 
 **Awesome Academic Research Skills** is a daily-updated ranking of GitHub repositories that provide academic, paper-writing, literature-review, deep-research, peer-review, and experiment-reproducibility skills for AI coding agents (Claude Code, Codex, OpenCode, Cursor, Gemini, …).
 
-The ranking requires **both** a skill/agent/workflow signal **and** an academic/research/paper signal. Low-star, archived, forked, and clearly unrelated repositories are excluded. The trend column shows 7-day star growth, with a 30-day sparkline in the dashboard.
+The ranking requires **both** a skill/agent/workflow signal **and** an academic/research/paper signal. Low-star, archived, forked, and clearly unrelated repositories are excluded. Growth targets 7 days and shows the actual interval. JSON and CSV include star_delta_1d_days, star_delta_7d_days and star_delta_30d_days. A missing span means insufficient history. Numeric deltas retain their ranking fallback and floor at zero.
 
 ### Dashboard features
 
@@ -1487,6 +1510,9 @@ def render_csv(items: list[dict[str, Any]]) -> None:
                 "verifies_citations",
                 "last_push_date",
                 "url",
+                "star_delta_1d_days",
+                "star_delta_7d_days",
+                "star_delta_30d_days",
             ],
         )
         writer.writeheader()
@@ -1514,6 +1540,9 @@ def render_csv(items: list[dict[str, Any]]) -> None:
                     "verifies_citations": bool(item.get("verifies_citations", False)),
                     "last_push_date": item["last_push_date"],
                     "url": item["url"],
+                    "star_delta_1d_days": item.get("star_delta_1d_days"),
+                    "star_delta_7d_days": item.get("star_delta_7d_days"),
+                    "star_delta_30d_days": item.get("star_delta_30d_days"),
                 }
             )
 
@@ -1958,7 +1987,7 @@ def render_feed(data: dict[str, Any], window_snapshot: dict[str, Any] | None = N
 
     entries = []
     for it in featured:
-        title = f"{it['repo']} ({it['stars']:,}★, +{it.get('star_delta_7d') or 0}/7d)"
+        title = f"{it['repo']} ({it['stars']:,}★, {weekly_growth_text(it)})"
         link = it.get("url") or ""
         desc = truncate(it.get("description") or "", 200)
         cat = it.get("category", {}).get("en", "")
