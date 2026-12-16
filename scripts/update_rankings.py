@@ -867,7 +867,7 @@ def rank_repositories(
             "verifies_citations": verifies_citations(repo),
             "forks": int(repo.get("forksCount") or 0),
             "open_issues": int(repo.get("openIssuesCount") or 0),
-            "watchers": int(repo.get("watchersCount") or 0),
+            "watchers": repo.get("watchersCount"),
             "size_kb": int(repo.get("sizeKb") or 0),
             "default_branch": repo.get("defaultBranch") or "",
             "has_issues": bool(repo.get("hasIssues", False)),
@@ -970,7 +970,7 @@ def item_to_repo_input(item: dict[str, Any]) -> dict[str, Any]:
         "hasIssues": bool(item.get("has_issues", False)),
         "hasWiki": bool(item.get("has_wiki", False)),
         "hasDiscussions": bool(item.get("has_discussions", False)),
-        "watchersCount": int(item.get("watchers") or 0),
+        "watchersCount": item.get("watchers"),
         "license": item.get("license") or {"key": "", "name": "", "spdx_id": ""},
     }
     if "skills_count" in item:
@@ -1088,7 +1088,8 @@ def rest_to_repo(item: dict[str, Any]) -> dict[str, Any]:
         "hasIssues": bool(item.get("has_issues", False)),
         "hasWiki": bool(item.get("has_wiki", False)),
         "hasDiscussions": bool(item.get("has_discussions", False)),
-        "watchersCount": item.get("watchers_count") or 0,
+        # REST watchers_count aliases stars. Search may omit the subscriber count.
+        "watchersCount": item.get("subscribers_count"),
         "license": {
             "key": license_node.get("key") or "",
             "name": license_node.get("name") or "",
@@ -1155,7 +1156,10 @@ def collect_repositories(config: dict[str, Any], token: str | None) -> list[dict
 
     for query in config.get("search_queries", []):
         for repo in search_repositories(query, min_stars, token):
-            repos[repo["nameWithOwner"]] = repo
+            name = repo["nameWithOwner"]
+            if repo.get("watchersCount") is None and name in repos:
+                repo["watchersCount"] = repos[name].get("watchersCount")
+            repos[name] = repo
         # Search API allows 30 requests/minute; with up to 2 pages per query
         # this keeps even the worst case (2 pages every query) under the cap.
         time.sleep(2.5)
@@ -1584,6 +1588,7 @@ def build_dataset(
             "min_stars": min_stars,
             "total": len(items),
             "source": "GitHub REST Search API",
+            "watchers_source": "subscribers_count",
             "ranking": "stars_desc_then_trend_score",
             "trend_window_days": DELTA_WINDOW_DAYS,
             "long_window_days": LONG_WINDOW_DAYS,
@@ -2076,7 +2081,12 @@ def main() -> int:
         existing = load_json(DATA_PATH, {})
         existing_items = existing.get("items", []) if isinstance(existing, dict) else []
         repos = [item_to_repo_input(item) for item in existing_items]
-        gen_ts = parse_datetime((existing.get("metadata") or {}).get("generated_at"))
+        metadata = existing.get("metadata") or {}
+        if metadata.get("watchers_source") != "subscribers_count":
+            # Legacy snapshots stored stars. True subscriber counts cannot be recovered offline.
+            for repo in repos:
+                repo["watchersCount"] = None
+        gen_ts = parse_datetime(metadata.get("generated_at"))
         data, window_snapshot = build_dataset(
             config,
             repos,
