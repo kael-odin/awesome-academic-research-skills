@@ -1951,10 +1951,11 @@ def render_feed(data: dict[str, Any], window_snapshot: dict[str, Any] | None = N
     items = data.get("items", [])
     metadata = data.get("metadata", {})
     generated = rfc822_timestamp(metadata.get("generated_at", ""))
-    newcomers = [it for it in items if is_newcomer(it, window_snapshot)]
-    trending = sorted(items, key=lambda i: -(i.get("star_delta_7d") or 0))[:10]
-    featured = newcomers[:8] + [it for it in trending if it not in newcomers][: (10 - len(newcomers))]
-    featured = featured[:12]
+    # Reserve up to eight of ten slots for newcomers in ranking order.
+    newcomers = [it for it in items if is_newcomer(it, window_snapshot)][:8]
+    returning = [it for it in items if not is_newcomer(it, window_snapshot)]
+    returning.sort(key=lambda it: -(it.get("star_delta_7d") or 0))
+    featured = newcomers + returning[:10 - len(newcomers)]
 
     entries = []
     for it in featured:
