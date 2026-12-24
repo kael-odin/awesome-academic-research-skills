@@ -5,87 +5,87 @@
     <link>https://kael-odin.github.io/awesome-academic-research-skills/</link>
     <description>每日自动更新的学术论文与科研 Agent Skill 排行榜 · Daily ranking of academic research agent skills on GitHub</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:51:39 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 08:56:13 +0000</lastBuildDate>
     <atom:link href="https://kael-odin.github.io/awesome-academic-research-skills/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Rimagination/scansci-pdf (1,338★, +9/7d)</title>
+      <title>Rimagination/scansci-pdf (1,338★, +0/7d)</title>
       <link>https://github.com/Rimagination/scansci-pdf</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Rimagination/scansci-pdf</guid>
       <description>用 DOI、arXiv 链接或文献清单批量下载可访问的论文 PDF，导出引用。Academic paper search, batch PDF download and citation export via MCP server, CLI or agent skill.</description>
       <category>Literature Review</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>Rimagination/good-story (347★, +11/7d)</title>
+      <title>Rimagination/good-story (360★, +13/7d)</title>
       <link>https://github.com/Rimagination/good-story</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Rimagination/good-story</guid>
       <description>科研论文写作 Skill，梳理论文主线和图表顺序，核对结论与证据。Scientific writing agent skill for structuring a paper, ordering figures and checking claims against evidence.</description>
       <category>Paper Writing</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>Rimagination/good-question (334★, +2/7d)</title>
+      <title>Rimagination/good-question (335★, +1/7d)</title>
       <link>https://github.com/Rimagination/good-question</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Rimagination/good-question</guid>
       <description>从研究方向、文献空白或基金摘要提炼可检验的科研问题和假设。Agent skill for turning research ideas into testable questions, competing hypotheses and pilot studies.</description>
       <category>Deep Research</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>Rimagination/easyslides (264★, +2/7d)</title>
+      <title>Rimagination/easyslides (265★, +1/7d)</title>
       <link>https://github.com/Rimagination/easyslides</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Rimagination/easyslides</guid>
       <description>把论文 PDF 转成可编辑的组会 PPT、文献汇报或答辩幻灯片，保留论文原图和出处。Agent skill to turn a research paper into editable PowerPoint slides (PPTX) with original figures and citations.</description>
       <category>Paper Writing</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>K-Dense-AI/scientific-agent-skills (61,454★, +738/7d)</title>
+      <title>K-Dense-AI/scientific-agent-skills (61,586★, +787/7d)</title>
       <link>https://github.com/K-Dense-AI/scientific-agent-skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#K-Dense-AI/scientific-agent-skills</guid>
       <description>Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biolo…</description>
       <category>Discipline Specific</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>Imbad0202/academic-research-skills (61,552★, +623/7d)</title>
+      <title>Imbad0202/academic-research-skills (61,670★, +678/7d)</title>
       <link>https://github.com/Imbad0202/academic-research-skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Imbad0202/academic-research-skills</guid>
       <description>Academic Research Skills for Claude Code: research → write → review → revise → finalize</description>
       <category>Paper Writing</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>Yuan1z0825/nature-skills (58,000★, +621/7d)</title>
+      <title>Yuan1z0825/nature-skills (58,112★, +653/7d)</title>
       <link>https://github.com/Yuan1z0825/nature-skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#Yuan1z0825/nature-skills</guid>
       <description>符合nature论文学术表达和科研绘图的Skill</description>
       <category>Discipline Specific</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>HKUSTDial/Supervisor-Skills (15,437★, +470/7d)</title>
+      <title>HKUSTDial/Supervisor-Skills (15,489★, +444/7d)</title>
       <link>https://github.com/HKUSTDial/Supervisor-Skills</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#HKUSTDial/Supervisor-Skills</guid>
       <description>将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。</description>
       <category>Discipline Specific</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
     <item>
-      <title>wanshuiyin/Auto-claude-code-research-in-sleep (21,238★, +281/7d)</title>
-      <link>https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep</link>
-      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#wanshuiyin/Auto-claude-code-research-in-sleep</guid>
-      <description>ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works w…</description>
-      <category>General Research</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
-    </item>
-    <item>
-      <title>AIScientists-Dev/academic-humanizer (7,946★, +277/7d)</title>
+      <title>AIScientists-Dev/academic-humanizer (8,005★, +306/7d)</title>
       <link>https://github.com/AIScientists-Dev/academic-humanizer</link>
       <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#AIScientists-Dev/academic-humanizer</guid>
       <description>Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly voice and tying claims to evidence. A skill for Claude Code, Codex, and MorphMind.</description>
       <category>Paper Writing</category>
-      <pubDate>Wed, 23 Dec 2026 08:51:39 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
+    </item>
+    <item>
+      <title>wanshuiyin/Auto-claude-code-research-in-sleep (21,275★, +288/7d)</title>
+      <link>https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep</link>
+      <guid isPermaLink="false">https://kael-odin.github.io/awesome-academic-research-skills/#wanshuiyin/Auto-claude-code-research-in-sleep</guid>
+      <description>ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works w…</description>
+      <category>General Research</category>
+      <pubDate>Thu, 24 Dec 2026 08:56:13 +0000</pubDate>
     </item>
   </channel>
 </rss>
