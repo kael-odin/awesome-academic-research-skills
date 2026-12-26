@@ -1548,6 +1548,7 @@ def build_dataset(
     enrich_skills: bool = True,
     now: datetime | None = None,
     overwrite_today_snapshot: bool = False,
+    guard_online_update: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     min_stars = int(config.get("min_stars", DEFAULT_MIN_STARS))
     now = now or utc_now()
@@ -1571,6 +1572,14 @@ def build_dataset(
     )
     max_results = int(config.get("max_results", 100))
     items = items[:max_results]
+    if guard_online_update:
+        # Check before saving history: a failed run must not poison the next baseline.
+        if not items:
+            raise RuntimeError("Refusing to publish an empty ranking after online collection")
+        if len(items) * 2 < len(previous):
+            print(f"warning: ranking size dropped from {len(previous)} to {len(items)}",
+                  file=sys.stderr)
+
     for index, item in enumerate(items, start=1):
         item["rank"] = index
 
@@ -2090,7 +2099,7 @@ def main() -> int:
     else:
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         repos = collect_repositories(config, token)
-        data, window_snapshot = build_dataset(config, repos, token=token)
+        data, window_snapshot = build_dataset(config, repos, token=token, guard_online_update=True)
     write_outputs(data, window_snapshot=window_snapshot)
     print(f"updated {len(data['items'])} repositories at {data['metadata']['generated_at']}")
     return 0
