@@ -2,8 +2,8 @@
 
 > 面向中文用户的学术论文与科研 Agent Skill 每日排行榜。自动搜索、过滤并排名 GitHub 上与论文写作、文献综述、深度研究、评审反馈、实验复现相关的 Skill / Agent / Workflow 仓库。
 
-[![Last update](https://img.shields.io/badge/updated-2026--12--27-0f766e)](#今日榜单)
-[![Repositories](https://img.shields.io/badge/repositories-124-2563eb)](#今日榜单)
+[![Last update](https://img.shields.io/badge/updated-2026--12--28-0f766e)](#今日榜单)
+[![Repositories](https://img.shields.io/badge/repositories-125-2563eb)](#今日榜单)
 [![Min stars](https://img.shields.io/badge/min%20stars-100-334155)](#收录标准)
 [![Online dashboard](https://img.shields.io/badge/online-dashboard-b3552a)](https://kael-odin.github.io/awesome-academic-research-skills/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
@@ -26,73 +26,71 @@
 
 ## 今日榜单
 
-- 更新时间：`2026-12-27T08:53:39Z`
+- 更新时间：`2026-12-28T09:53:24Z`
 - 收录门槛：GitHub Stars ≥ `100`，排除 fork、归档仓库和明显非学术项目。
 - 精准规则：必须同时命中 Skill/Agent/Workflow 信号 **和** Academic/Research/Paper 信号。
 - 趋势指标：基于近 7 天新增 Stars、最近 push 时间、新仓库加权和总体 Stars 规模综合计算。
-- 分类概览：深度研究 9 · 论文写作 53 · 文献综述 18 · 评审反馈 2 · 实验复现 2 · 学科专项 16 · 综合研究 24
+- 分类概览：深度研究 9 · 论文写作 54 · 文献综述 18 · 评审反馈 2 · 实验复现 2 · 学科专项 16 · 综合研究 24
 
 | # | 仓库 | Stars | 趋势 | 分类 | 适用 Agent | 简介 | 最近更新 |
 |---:|---|---:|---|---|---|---|---|
-| 1 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 61,927 | 热门上升 (7d:+682) | 论文写作 | Claude | Academic Research Skills for Claude Code: research → write → review → revise → finalize | 2026-12-26 |
-| 2 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | 61,864 | 热门上升 (7d:+810) | 学科专项 | Claude/Codex/Cursor | Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by… | 2026-12-21 |
-| 3 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) | 58,378 | 热门上升 (7d:+703) | 学科专项 | Codex | 符合nature论文学术表达和科研绘图的Skill | 2026-12-25 |
-| 4 | [akfamily/akshare](https://github.com/akfamily/akshare) | 23,946 | 热门上升 (7d:+134) | 学科专项 | MCP | AKShare is an elegant and simple financial data interface library for Python, built for h… | 2026-12-26 |
-| 5 | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | 21,375 | 热门上升 (7d:+292) | 综合研究 | Claude/Codex/MCP | ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML res… | 2026-12-24 |
-| 6 | [Imbad0202/academic-research-skills-codex](https://github.com/Imbad0202/academic-research-skills-codex) | 16,157 | 热门上升 (7d:+200) | 综合研究 | Codex | Codex-native Academic Research Skills suite for human-in-the-loop academic research workf… | 2026-12-26 |
-| 7 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 15,577 | 热门上升 (7d:+345) | 学科专项 | 通用 | 将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。 | 2026-12-16 |
-| 8 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | 15,475 | 热门上升 (7d:+147) | 深度研究 | Claude/Codex/Gemini | Comprehensive open-source library of AI research and engineering skills for any AI model.… | 2026-10-11 |
-| 9 | [ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers) | 13,402 | 热门上升 (7d:+175) | 论文写作 | 通用 | My Python scripts to make high-quality figures for publications in top AI conferences and… | 2026-11-22 |
-| 10 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | 9,250 | 热门上升 (7d:+118) | 论文写作 | Claude/Codex/Gemini | Skill package for ML/CV/NLP paper writing, curated and adapted from Prof. Peng Sida's ope… | 2026-06-23 |
-| 11 | [Adkid-Zephyr/anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) | 8,503 | 热门上升 (7d:+213) | 论文写作 | Claude | 极致轻量｜阻止论文的防御性写作 \| Anti-defensive writing for academic papers — 学术写作原则 Skill + prompt pack… | 2026-12-24 |
-| 12 | [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) | 8,097 | 热门上升 (7d:+297) | 论文写作 | Claude/Codex | Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly… | 2026-12-24 |
-| 13 | [zLanqing/codex-claude-academic-skills](https://github.com/zLanqing/codex-claude-academic-skills) | 6,942 | 热门上升 (7d:+125) | 论文写作 | Claude/Codex | 本仓库包含三个面向学术科研人员的Skills，覆盖从文献阅读、论文写作到科学计算的完整研究工作流。office-academic-skill 负责论文阅读报告与学术 PPT/Wo… | 2026-05-14 |
-| 14 | [jihe520/MathModelAgent](https://github.com/jihe520/MathModelAgent) | 6,508 | 持续增长 (7d:+6) | 学科专项 | 通用 | 🤖📐专为数学建模设计的 Agent & skills ,自动完成数学建模，生成一份完整的可以直接提交的论文。 An Agent Designed for Mathematical… | 2026-12-10 |
-| 15 | [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) | 5,704 | 热门上升 (7d:+55) | 学科专项 | 通用 | 🔬 Agent skills for reproducible empirical research in 8 social sciences: 1,100+ skills in… | 2026-12-27 |
-| 16 | [gnekt/My-Brain-Is-Full-Crew](https://github.com/gnekt/My-Brain-Is-Full-Crew) | 3,994 | 持续增长 (7d:+16) | 学科专项 | Claude/Codex/OpenCode/MCP | Built by a PhD who couldn't make any other second brain stick. You dump thoughts in chat… | 2026-12-24 |
-| 17 | [yilewang/llm-for-zotero](https://github.com/yilewang/llm-for-zotero) | 3,822 | 热门上升 (7d:+43) | 文献综述 | Codex/MCP | An open-source research agent system for your Zotero library. | 2026-12-26 |
-| 18 | [Norman-bury/research-writing-skill](https://github.com/Norman-bury/research-writing-skill) | 3,822 | 持续增长 (7d:+18) | 论文写作 | 通用 | 科研写作助手 (Research Writing Assistant) | 2026-12-22 |
-| 19 | [yb2460/harness-anything](https://github.com/yb2460/harness-anything) | 3,736 | 热门上升 (7d:+197) | 论文写作 | 通用 | Harness Anything - AI agent control hub: WPS, MS Office, Zotero, Photoshop, 47 CLI comman… | 2026-10-09 |
-| 20 | [poco-ai/Agentero](https://github.com/poco-ai/Agentero) | 3,435 | 热门上升 (7d:+125) | 文献综述 | MCP | Unified research workspace for humans & agents — PDF Q&A with citations, Vault, writing.… | 2026-12-27 |
-| 21 | [openags/paper-search-mcp](https://github.com/openags/paper-search-mcp) | 3,377 | 热门上升 (7d:+31) | 文献综述 | MCP | MCP, CLI, Skills for searching and downloading academic papers from multiple sources like… | 2026-10-02 |
-| 22 | [blazickjp/arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server) | 3,362 | 持续增长 (7d:+13) | 文献综述 | MCP | A local MCP server for agent literature work. Original-LaTeX section reads, BibTeX from a… | 2026-12-26 |
-| 23 | [LigphiDonk/academic-figure-generator](https://github.com/LigphiDonk/academic-figure-generator) | 3,265 | 热门上升 (7d:+48) | 论文写作 | 通用 | AI 驱动的学术论文配图生成平台。上传论文 → AI 分析内容生成 Prompt → 一键生成高质量科研配图，还有配套的skill可在主流agent中使用 | 2026-03-27 |
-| 24 | [huangwb8/ChineseResearchLaTeX](https://github.com/huangwb8/ChineseResearchLaTeX) | 3,179 | 热门上升 (7d:+20) | 论文写作 | Claude/Codex | 中国科研常用LaTeX模板集 | 2026-12-26 |
-| 25 | [OpenNSWM-Lab/FAROS](https://github.com/OpenNSWM-Lab/FAROS) | 3,001 | 持续增长 (7d:+5) | 论文写作 | 通用 | A blueprint-driven AutoResearch runtime for orchestrating AI research workflows from idea… | 2026-10-21 |
-| 26 | [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | 2,820 | 热门上升 (7d:+140) | 论文写作 | Codex | Codex skill for removing defensive writing and strengthening prose. | 2026-10-17 |
-| 27 | [Weizhena/Deep-Research-skills](https://github.com/Weizhena/Deep-Research-skills) | 2,776 | 热门上升 (7d:+39) | 深度研究 | Claude/Codex/OpenCode | Structured deep research skill for Claude Code/Open Code/Codex with human-in-the-loop con… | 2026-08-23 |
-| 28 | [papersgpt/papersgpt-for-zotero](https://github.com/papersgpt/papersgpt-for-zotero) | 2,739 | 持续增长 (7d:+5) | 文献综述 | Gemini/MCP | AI research agent for Zotero — Deep Research, chat with PDFs, whole-library search, liter… | 2026-12-22 |
-| 29 | [HughYau/AcademicForge](https://github.com/HughYau/AcademicForge) | 2,704 | 持续增长 (7d:+4) | 论文写作 | 通用 | One Forge, All Skills: A curated skill collection for academic writing and research. 点开即用… | 2026-11-01 |
-| 30 | [bohyy/academic-ai-prompt](https://github.com/bohyy/academic-ai-prompt) | 2,605 | 热门上升 (7d:+44) | 综合研究 | 通用 | 一套为研究生和学术研究者设计的完整AI Prompt库 📖 包含内容： ✨ 40+ 精心设计的AI Prompt ✨ 论文选题系统方法（生成、评估、论证） ✨ 论文查找快速方案（… | 2026-09-02 |
-| 31 | [llmsresearch/paperbanana](https://github.com/llmsresearch/paperbanana) | 2,551 | 持续增长 (7d:+7) | 论文写作 | Gemini/MCP | Open source implementation and extension of Google Research’s PaperBanana for automated a… | 2026-09-17 |
-| 32 | [aipoch/medical-research-skills](https://github.com/aipoch/medical-research-skills) | 2,174 | 持续增长 (7d:+12) | 学科专项 | 通用 | Hundreds of agent skills for medical research, including protocol design, data analysis,… | 2026-11-20 |
-| 33 | [XiaoMaColtAI/math-modeling-skill](https://github.com/XiaoMaColtAI/math-modeling-skill) | 2,049 | 持续增长 (7d:+5) | 学科专项 | Claude/Codex | 数学建模技能 - 面向 CUMCM、MCM/ICM 等数学建模竞赛的三阶段工作流：建模分析、Python/MATLAB 编程与 DOCX 论文生成。包含丰富的算法资源库(优化/预… | 2026-12-26 |
-| 34 | [zsyggg/paper-craft-skills](https://github.com/zsyggg/paper-craft-skills) | 1,920 | 热门上升 (7d:+265) | 文献综述 | Claude | Claude Code skills for academic papers: deep analysis, comics, summaries \| 论文工艺：深度解读、漫画生成… | 2026-05-29 |
-| 35 | [delibae/claude-prism](https://github.com/delibae/claude-prism) | 1,894 | 持续增长 (7d:+5) | 论文写作 | Claude | An offline-first scientific writing workspace powered by Claude. LaTeX + Python + 100+ sc… | 2026-12-03 |
-| 36 | [juliye2025/evil-read-arxiv](https://github.com/juliye2025/evil-read-arxiv) | 1,851 | 持续增长 (7d:+4) | 文献综述 | Claude | Claude Code+Obsidian，邪修读论文就是快 | 2026-09-15 |
-| 37 | [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow) | 1,816 | 持续增长 (7d:+17) | 综合研究 | Claude/Codex | A ready-to-fork Claude Code template for academic research — papers, data analysis (R, St… | 2026-11-07 |
-| 38 | [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | 1,615 | 热门上升 (7d:+23) | 综合研究 | Claude/Codex/MCP | Journal-specific Claude Code/Codex skill packs for AER, QJE, Nature, Cell, 管理世界, 经济研究 & 2… | 2026-12-02 |
-| 39 | [917Dhj/DeepPaperNote](https://github.com/917Dhj/DeepPaperNote) | 1,611 | 热门上升 (7d:+28) | 文献综述 | Claude/Codex/Cursor/Gemini | Turn one dense paper into an Obsidian note worth keeping: read the way its field reads it… | 2026-12-25 |
-| 40 | [lishix520/academic-paper-skills](https://github.com/lishix520/academic-paper-skills) | 1,561 | 持续增长 (7d:+12) | 论文写作 | Claude | Systematic framework for planning and writing academic papers using Claude Code. Includes… | 2026-01-04 |
-| 41 | [PaperDebugger/paperdebugger](https://github.com/PaperDebugger/paperdebugger) | 1,560 | 持续增长 (7d:+1) | 论文写作 | MCP | A Plugin-Based Multi-Agent System for In-Editor Academic Writing, Review, and Editing | 2026-07-03 |
-| 42 | [pengjunchi0/codex-visio-paper-figure-skill](https://github.com/pengjunchi0/codex-visio-paper-figure-skill) | 1,463 | 热门上升 (7d:+42) | 论文写作 | Codex | 科研绘图skill、论文绘图skill、图片转visio等可编辑格式，将生成图转化为论文可编辑图，便于作者调整绘图细节 | 2026-11-12 |
-| 43 | [yjz211/vivid-illustration-skill](https://github.com/yjz211/vivid-illustration-skill) | 1,376 | 热门上升 (7d:+47) | 论文写作 | 通用 | 让 AI 用你的数据生成科研图表：108 个配方，鲜艳与稳重两种风格，多套配色，交付图片与源码。仅限个人非商业使用。 | 2026-11-22 |
-| 44 | [Rimagination/scansci-pdf](https://github.com/Rimagination/scansci-pdf) | 1,351 | 持续增长 (7d:+2) | 文献综述 | MCP | 用 DOI、arXiv 链接或文献清单批量下载可访问的论文 PDF，导出引用。Academic paper search, batch PDF download and cita… | 2026-12-26 |
-| 45 | [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury) | 1,252 | 热门上升 (7d:+41) | 评审反馈 | Claude | Pre-submission AI review stress-test for research papers. A Claude Code skill: review, ve… | 2026-08-14 |
-| 46 | [199-biotechnologies/claude-deep-research-skill](https://github.com/199-biotechnologies/claude-deep-research-skill) | 1,246 | 持续增长 (7d:+2) | 深度研究 | Claude/Gemini | Enterprise-grade deep research skill for Claude Code with 8-phase pipeline, source credib… | 2026-04-11 |
-| 47 | [Light0305/Light-Science](https://github.com/Light0305/Light-Science) | 1,231 | 持续增长 (7d:+6) | 论文写作 | Claude/Codex/OpenCode | A research workflow skill pack connecting literature, experiments, figures, writing, memo… | 2026-11-08 |
-| 48 | [OpenLAIR/dr-claw](https://github.com/OpenLAIR/dr-claw) | 1,218 | 持续增长 (7d:+3) | 论文写作 | Claude | A Super AI Lab with massive AI Doctors as Assistants. Best IDE for Research via AI Power. | 2026-12-09 |
-| 49 | [cookjohn/cnki-skills](https://github.com/cookjohn/cnki-skills) | 1,154 | 持续增长 (7d:+5) | 文献综述 | Claude/MCP | CNKI (中国知网) skills for Claude Code — search, browse journals, download PDFs, export to Zo… | 2026-03-13 |
-| 50 | [LeonChaoX/qinyan-academic-skills](https://github.com/LeonChaoX/qinyan-academic-skills) | 1,123 | 持续增长 (7d:+14) | 综合研究 | Claude | A curated, multilingual library of 182 installable AI agent skills for end-to-end academi… | 2026-07-20 |
+| 1 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 62,018 | 热门上升 (7d:+661) | 论文写作 | Claude | Academic Research Skills for Claude Code: research → write → review → revise → finalize | 2026-12-28 |
+| 2 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | 61,987 | 热门上升 (7d:+825) | 学科专项 | Claude/Codex/Cursor | Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by… | 2026-12-28 |
+| 3 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) | 58,489 | 热门上升 (7d:+673) | 学科专项 | Codex | 符合nature论文学术表达和科研绘图的Skill | 2026-12-28 |
+| 4 | [akfamily/akshare](https://github.com/akfamily/akshare) | 23,979 | 热门上升 (7d:+149) | 学科专项 | MCP | AKShare is an elegant and simple financial data interface library for Python, built for h… | 2026-12-28 |
+| 5 | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | 21,406 | 热门上升 (7d:+286) | 综合研究 | Claude/Codex/MCP | ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML res… | 2026-12-28 |
+| 6 | [Imbad0202/academic-research-skills-codex](https://github.com/Imbad0202/academic-research-skills-codex) | 16,202 | 热门上升 (7d:+213) | 综合研究 | Codex | Codex-native Academic Research Skills suite for human-in-the-loop academic research workf… | 2026-12-28 |
+| 7 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 15,631 | 热门上升 (7d:+317) | 学科专项 | 通用 | 将博导十年科研经验炼化为可直接调用的 AI 技能。从 Idea 构思到论文投稿，你的 AI 科研副导师。 | 2026-12-16 |
+| 8 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | 15,497 | 热门上升 (7d:+153) | 深度研究 | Claude/Codex/Gemini | Comprehensive open-source library of AI research and engineering skills for any AI model.… | 2026-10-11 |
+| 9 | [ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers) | 13,427 | 热门上升 (7d:+173) | 论文写作 | 通用 | My Python scripts to make high-quality figures for publications in top AI conferences and… | 2026-11-22 |
+| 10 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | 9,269 | 热门上升 (7d:+115) | 论文写作 | Claude/Codex/Gemini | Skill package for ML/CV/NLP paper writing, curated and adapted from Prof. Peng Sida's ope… | 2026-06-23 |
+| 11 | [Adkid-Zephyr/anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) | 8,551 | 热门上升 (7d:+223) | 论文写作 | Claude | 极致轻量｜阻止论文的防御性写作 \| Anti-defensive writing for academic papers — 学术写作原则 Skill + prompt pack… | 2026-12-24 |
+| 12 | [AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) | 8,141 | 热门上升 (7d:+283) | 论文写作 | Claude/Codex | Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly… | 2026-12-24 |
+| 13 | [zLanqing/codex-claude-academic-skills](https://github.com/zLanqing/codex-claude-academic-skills) | 6,961 | 热门上升 (7d:+128) | 论文写作 | Claude/Codex | 本仓库包含三个面向学术科研人员的Skills，覆盖从文献阅读、论文写作到科学计算的完整研究工作流。office-academic-skill 负责论文阅读报告与学术 PPT/Wo… | 2026-05-14 |
+| 14 | [jihe520/MathModelAgent](https://github.com/jihe520/MathModelAgent) | 6,505 | 持续增长 (7d:0) | 学科专项 | 通用 | 🤖📐专为数学建模设计的 Agent & skills ,自动完成数学建模，生成一份完整的可以直接提交的论文。 An Agent Designed for Mathematical… | 2026-12-10 |
+| 15 | [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) | 5,709 | 热门上升 (7d:+46) | 学科专项 | 通用 | 🔬 Agent skills for reproducible empirical research in 8 social sciences: 1,100+ skills in… | 2026-12-27 |
+| 16 | [hzwer/WritingAIPaper](https://github.com/hzwer/WritingAIPaper) | 4,233 | 持续增长 (7d:0) | 论文写作 | 通用 | AutoResearch Skills | 2026-12-28 |
+| 17 | [gnekt/My-Brain-Is-Full-Crew](https://github.com/gnekt/My-Brain-Is-Full-Crew) | 3,998 | 持续增长 (7d:+18) | 学科专项 | Claude/Codex/OpenCode/MCP | Built by a PhD who couldn't make any other second brain stick. You dump thoughts in chat… | 2026-12-24 |
+| 18 | [Norman-bury/research-writing-skill](https://github.com/Norman-bury/research-writing-skill) | 3,830 | 热门上升 (7d:+25) | 论文写作 | 通用 | 科研写作助手 (Research Writing Assistant) | 2026-12-22 |
+| 19 | [yilewang/llm-for-zotero](https://github.com/yilewang/llm-for-zotero) | 3,825 | 热门上升 (7d:+38) | 文献综述 | Codex/MCP | An open-source research agent system for your Zotero library. | 2026-12-27 |
+| 20 | [yb2460/harness-anything](https://github.com/yb2460/harness-anything) | 3,758 | 热门上升 (7d:+200) | 论文写作 | 通用 | Harness Anything - AI agent control hub: WPS, MS Office, Zotero, Photoshop, 47 CLI comman… | 2026-10-09 |
+| 21 | [poco-ai/Agentero](https://github.com/poco-ai/Agentero) | 3,464 | 热门上升 (7d:+143) | 文献综述 | MCP | Unified research workspace for humans & agents — PDF Q&A with citations, Vault, writing.… | 2026-12-28 |
+| 22 | [openags/paper-search-mcp](https://github.com/openags/paper-search-mcp) | 3,387 | 热门上升 (7d:+39) | 文献综述 | MCP | MCP, CLI, Skills for searching and downloading academic papers from multiple sources like… | 2026-10-02 |
+| 23 | [blazickjp/arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server) | 3,365 | 持续增长 (7d:+15) | 文献综述 | MCP | A local MCP server for agent literature work. Original-LaTeX section reads, BibTeX from a… | 2026-12-26 |
+| 24 | [LigphiDonk/academic-figure-generator](https://github.com/LigphiDonk/academic-figure-generator) | 3,276 | 热门上升 (7d:+53) | 论文写作 | 通用 | AI 驱动的学术论文配图生成平台。上传论文 → AI 分析内容生成 Prompt → 一键生成高质量科研配图，还有配套的skill可在主流agent中使用 | 2026-03-27 |
+| 25 | [huangwb8/ChineseResearchLaTeX](https://github.com/huangwb8/ChineseResearchLaTeX) | 3,184 | 持续增长 (7d:+18) | 论文写作 | Claude/Codex | 中国科研常用LaTeX模板集 | 2026-12-26 |
+| 26 | [OpenNSWM-Lab/FAROS](https://github.com/OpenNSWM-Lab/FAROS) | 3,001 | 持续增长 (7d:+5) | 论文写作 | 通用 | A blueprint-driven AutoResearch runtime for orchestrating AI research workflows from idea… | 2026-10-21 |
+| 27 | [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | 2,828 | 热门上升 (7d:+99) | 论文写作 | Codex | Codex skill for removing defensive writing and strengthening prose. | 2026-10-17 |
+| 28 | [Weizhena/Deep-Research-skills](https://github.com/Weizhena/Deep-Research-skills) | 2,794 | 热门上升 (7d:+53) | 深度研究 | Claude/Codex/OpenCode | Structured deep research skill for Claude Code/Open Code/Codex with human-in-the-loop con… | 2026-08-23 |
+| 29 | [papersgpt/papersgpt-for-zotero](https://github.com/papersgpt/papersgpt-for-zotero) | 2,743 | 持续增长 (7d:+9) | 文献综述 | Gemini/MCP | AI research agent for Zotero — Deep Research, chat with PDFs, whole-library search, liter… | 2026-12-22 |
+| 30 | [HughYau/AcademicForge](https://github.com/HughYau/AcademicForge) | 2,703 | 持续增长 (7d:+3) | 论文写作 | 通用 | One Forge, All Skills: A curated skill collection for academic writing and research. 点开即用… | 2026-11-01 |
+| 31 | [bohyy/academic-ai-prompt](https://github.com/bohyy/academic-ai-prompt) | 2,610 | 热门上升 (7d:+45) | 综合研究 | 通用 | 一套为研究生和学术研究者设计的完整AI Prompt库 📖 包含内容： ✨ 40+ 精心设计的AI Prompt ✨ 论文选题系统方法（生成、评估、论证） ✨ 论文查找快速方案（… | 2026-09-02 |
+| 32 | [llmsresearch/paperbanana](https://github.com/llmsresearch/paperbanana) | 2,557 | 持续增长 (7d:+11) | 论文写作 | Gemini/MCP | Open source implementation and extension of Google Research’s PaperBanana for automated a… | 2026-09-17 |
+| 33 | [aipoch/medical-research-skills](https://github.com/aipoch/medical-research-skills) | 2,177 | 持续增长 (7d:+12) | 学科专项 | 通用 | Hundreds of agent skills for medical research, including protocol design, data analysis,… | 2026-11-20 |
+| 34 | [XiaoMaColtAI/math-modeling-skill](https://github.com/XiaoMaColtAI/math-modeling-skill) | 2,048 | 持续增长 (7d:+1) | 学科专项 | Claude/Codex | 数学建模技能 - 面向 CUMCM、MCM/ICM 等数学建模竞赛的三阶段工作流：建模分析、Python/MATLAB 编程与 DOCX 论文生成。包含丰富的算法资源库(优化/预… | 2026-12-27 |
+| 35 | [zsyggg/paper-craft-skills](https://github.com/zsyggg/paper-craft-skills) | 1,926 | 热门上升 (7d:+66) | 文献综述 | Claude | Claude Code skills for academic papers: deep analysis, comics, summaries \| 论文工艺：深度解读、漫画生成… | 2026-05-29 |
+| 36 | [delibae/claude-prism](https://github.com/delibae/claude-prism) | 1,896 | 持续增长 (7d:+6) | 论文写作 | Claude | An offline-first scientific writing workspace powered by Claude. LaTeX + Python + 100+ sc… | 2026-12-03 |
+| 37 | [juliye2025/evil-read-arxiv](https://github.com/juliye2025/evil-read-arxiv) | 1,850 | 持续增长 (7d:+1) | 文献综述 | Claude | Claude Code+Obsidian，邪修读论文就是快 | 2026-09-15 |
+| 38 | [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow) | 1,820 | 持续增长 (7d:+17) | 综合研究 | Claude/Codex | A ready-to-fork Claude Code template for academic research — papers, data analysis (R, St… | 2026-11-07 |
+| 39 | [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | 1,622 | 热门上升 (7d:+25) | 综合研究 | Claude/Codex/MCP | Journal-specific Claude Code/Codex skill packs for AER, QJE, Nature, Cell, 管理世界, 经济研究 & 2… | 2026-12-28 |
+| 40 | [917Dhj/DeepPaperNote](https://github.com/917Dhj/DeepPaperNote) | 1,615 | 热门上升 (7d:+22) | 文献综述 | Claude/Codex/Cursor/Gemini | Turn one dense paper into an Obsidian note worth keeping: read the way its field reads it… | 2026-12-25 |
+| 41 | [lishix520/academic-paper-skills](https://github.com/lishix520/academic-paper-skills) | 1,563 | 持续增长 (7d:+13) | 论文写作 | Claude | Systematic framework for planning and writing academic papers using Claude Code. Includes… | 2026-01-04 |
+| 42 | [PaperDebugger/paperdebugger](https://github.com/PaperDebugger/paperdebugger) | 1,560 | 持续增长 (7d:+1) | 论文写作 | MCP | A Plugin-Based Multi-Agent System for In-Editor Academic Writing, Review, and Editing | 2026-07-03 |
+| 43 | [pengjunchi0/codex-visio-paper-figure-skill](https://github.com/pengjunchi0/codex-visio-paper-figure-skill) | 1,468 | 热门上升 (7d:+30) | 论文写作 | Codex | 科研绘图skill、论文绘图skill、图片转visio等可编辑格式，将生成图转化为论文可编辑图，便于作者调整绘图细节 | 2026-11-12 |
+| 44 | [yjz211/vivid-illustration-skill](https://github.com/yjz211/vivid-illustration-skill) | 1,388 | 热门上升 (7d:+55) | 论文写作 | 通用 | 让 AI 用你的数据生成科研图表：108 个配方，鲜艳与稳重两种风格，多套配色，交付图片与源码。仅限个人非商业使用。 | 2026-11-22 |
+| 45 | [Rimagination/scansci-pdf](https://github.com/Rimagination/scansci-pdf) | 1,353 | 热门上升 (7d:+32) | 文献综述 | MCP | 用 DOI、arXiv 链接或文献清单批量下载可访问的论文 PDF，导出引用。Academic paper search, batch PDF download and cita… | 2026-12-27 |
+| 46 | [Spark-To-Paper-Skills/paperjury](https://github.com/Spark-To-Paper-Skills/paperjury) | 1,253 | 热门上升 (7d:+31) | 评审反馈 | Claude | Pre-submission AI review stress-test for research papers. A Claude Code skill: review, ve… | 2026-08-14 |
+| 47 | [199-biotechnologies/claude-deep-research-skill](https://github.com/199-biotechnologies/claude-deep-research-skill) | 1,247 | 持续增长 (7d:+3) | 深度研究 | Claude/Gemini | Enterprise-grade deep research skill for Claude Code with 8-phase pipeline, source credib… | 2026-04-11 |
+| 48 | [Light0305/Light-Science](https://github.com/Light0305/Light-Science) | 1,233 | 持续增长 (7d:+7) | 论文写作 | Claude/Codex/OpenCode | A research workflow skill pack connecting literature, experiments, figures, writing, memo… | 2026-11-08 |
+| 49 | [OpenLAIR/dr-claw](https://github.com/OpenLAIR/dr-claw) | 1,219 | 持续增长 (7d:+4) | 论文写作 | Claude | A Super AI Lab with massive AI Doctors as Assistants. Best IDE for Research via AI Power. | 2026-12-09 |
+| 50 | [cookjohn/cnki-skills](https://github.com/cookjohn/cnki-skills) | 1,158 | 持续增长 (7d:+8) | 文献综述 | Claude/MCP | CNKI (中国知网) skills for Claude Code — search, browse journals, download PDFs, export to Zo… | 2026-03-13 |
 
 ## 本周新收录
 
 近 7 天新进入榜单的仓库：
 
-- **[Rimagination/scansci-pdf](https://github.com/Rimagination/scansci-pdf)** — 用 DOI、arXiv 链接或文献清单批量下载可访问的论文 PDF，导出引用。Academic paper search, batch PDF downloa… (1,351 ⭐, 文献综述)
-- **[Rimagination/good-story](https://github.com/Rimagination/good-story)** — 科研论文写作 Skill，梳理论文主线和图表顺序，核对结论与证据。Scientific writing agent skill for structuring… (370 ⭐, 论文写作)
-- **[Rimagination/good-question](https://github.com/Rimagination/good-question)** — 从研究方向、文献空白或基金摘要提炼可检验的科研问题和假设。Agent skill for turning research ideas into testab… (337 ⭐, 深度研究)
-- **[Rimagination/easyslides](https://github.com/Rimagination/easyslides)** — 把论文 PDF 转成可编辑的组会 PPT、文献汇报或答辩幻灯片，保留论文原图和出处。Agent skill to turn a research paper… (265 ⭐, 论文写作)
+- **[hzwer/WritingAIPaper](https://github.com/hzwer/WritingAIPaper)** — AutoResearch Skills (4,233 ⭐, 论文写作)
+- **[cnfjlhj/ai-collab-playbook](https://github.com/cnfjlhj/ai-collab-playbook)** — 我怎样和 AI 一起读论文、写代码、做研究，又保留自己的判断？这里有我日常使用的提示词、Agent 协作规则和 Skills。 (486 ⭐, 论文写作)
 
 ## 分类标准
 
