@@ -743,14 +743,14 @@ def compute_trend_score(
     repo: dict[str, Any],
     previous: dict[str, Any] | None,
     now: datetime | None = None,
-    star_delta_window: int = 0,
+    star_delta_window: int | None = None,
 ) -> float:
     now = now or utc_now()
     stars = int(repo.get("stargazerCount") or 0)
     old_stars = previous_stars(previous)
     # Prefer the multi-day window delta when available: it is far less noisy
     # than the single-day delta. Fall back to the previous-run delta otherwise.
-    star_delta = max(0, star_delta_window) if star_delta_window else (
+    star_delta = max(0, star_delta_window) if star_delta_window is not None else (
         max(0, stars - old_stars) if old_stars is not None else 0
     )
 
@@ -789,6 +789,7 @@ def rank_repositories(
     long_window_snapshot: dict[str, Any] | None = None,
     excluded_repositories: set[str] | None = None,
     now: datetime | None = None,
+    replay_snapshot: bool = False,
 ) -> list[dict[str, Any]]:
     previous_snapshot = previous_snapshot or {}
     trusted_repositories = trusted_repositories or set()
@@ -833,6 +834,11 @@ def rank_repositories(
             now=now,
             star_delta_window=star_delta_7d,
         )
+        # Date-only exports cannot reproduce sub-day recency bonuses. Reuse the
+        # published score only when replaying the same snapshot and growth.
+        legacy = repo.get("_legacy_score")
+        if replay_snapshot and legacy and legacy["delta"] == star_delta_7d:
+            score = legacy["score"]
         # Trend label is driven by the (less noisy) 7-day delta.
         trend = trend_label(star_delta_7d, score)
         category = classify_repo(repo)
@@ -875,6 +881,9 @@ def rank_repositories(
             "has_discussions": bool(repo.get("hasDiscussions", False)),
             "license": repo.get("license") or {"key": "", "name": "", "spdx_id": ""},
         }
+        if "_legacy_score" not in repo:
+            ranked_item["created_at"] = repo.get("createdAt")
+            ranked_item["pushed_at"] = repo.get("pushedAt")
         if "skillsCount" in repo:
             ranked_item["skills_count"] = repo["skillsCount"]
         ranked.append(ranked_item)
@@ -952,9 +961,9 @@ def item_to_repo_input(item: dict[str, Any]) -> dict[str, Any]:
         "name": full_name.split("/")[-1] if full_name else "",
         "description": item.get("description") or "",
         "stargazerCount": int(item.get("stars") or item.get("stargazerCount") or 0),
-        "createdAt": item.get("created_date") or item.get("createdAt") or "",
+        "createdAt": item.get("created_at", item.get("createdAt") or item.get("created_date") or ""),
         "updatedAt": item.get("last_push_date") or item.get("updatedAt") or "",
-        "pushedAt": item.get("last_push_date") or item.get("pushedAt") or "",
+        "pushedAt": item.get("pushed_at", item.get("pushedAt") or item.get("last_push_date") or ""),
         "url": item.get("url") or f"https://github.com/{full_name}",
         "homepageUrl": item.get("homepage") or item.get("homepageUrl") or "",
         "isArchived": bool(item.get("isArchived", False)),
@@ -973,6 +982,12 @@ def item_to_repo_input(item: dict[str, Any]) -> dict[str, Any]:
         "watchersCount": int(item.get("watchers") or 0),
         "license": item.get("license") or {"key": "", "name": "", "spdx_id": ""},
     }
+    if "pushed_at" not in item and "created_at" not in item and item.get("trend_score") is not None:
+        # Older exports scored the daily rebound when the weekly delta was zero.
+        result["_legacy_score"] = {
+            "delta": item.get("star_delta_7d") or item.get("star_delta_1d", 0),
+            "score": item["trend_score"],
+        }
     if "skills_count" in item:
         result["skillsCount"] = item["skills_count"]
     return result
@@ -1568,6 +1583,7 @@ def build_dataset(
         long_window_snapshot=long_window_snapshot,
         excluded_repositories=excluded_repositories,
         now=now,
+        replay_snapshot=overwrite_today_snapshot,
     )
     max_results = int(config.get("max_results", 100))
     items = items[:max_results]
