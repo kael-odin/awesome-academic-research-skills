@@ -1,4 +1,5 @@
 import unittest
+import xml.etree.ElementTree as ET
 import re
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -531,6 +532,23 @@ class RankingRulesTest(unittest.TestCase):
             "metadata": {"generated_at": "2026-09-26T07:43:42Z", "min_stars": 100, "total": 1},
             "items": ranked,
         }
+
+    def test_feed_fills_remaining_slots_with_returning_repos(self):
+        data = self._feed_fixture()
+        for count in (0, 8, 9, 10, 11, 20):
+            with self.subTest(newcomers=count):
+                # Newcomers also lead the growth ranking. Filter them before slicing.
+                data["items"] = [
+                    {"repo": f"example/r{i}", "url": f"https://github.com/example/r{i}",
+                     "stars": 200, "star_delta_7d": 100 - i}
+                    for i in range(count + 12)
+                ]
+                previous = {item["repo"]: {"stars": 150} for item in data["items"][count:]}
+                feed = ET.fromstring(render_feed(data, previous))
+                selected = min(count, 8)
+                expected = data["items"][:selected] + data["items"][count:count + 10 - selected]
+                self.assertEqual([link.text for link in feed.findall("channel/item/link")],
+                                 [item["url"] for item in expected])
 
     def test_feed_pubdate_is_rfc822(self):
         """RSS 2.0 requires RFC-822 dates (ISO 8601 fails strict validators);
