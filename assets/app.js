@@ -380,23 +380,35 @@
   }
 
   /* ---------- sparkline ---------- */
-  function sparkline(repo, w, h) {
+  const DAY_MS = 86400000;
+  function sparkline(repo, w, h, days = 30) {
     w = w || 100; h = h || 28;
-    const points = (hist.series && hist.series[repo]) || [];
+    const series = (hist.series && hist.series[repo]) || [];
+    // Anchor the rolling window to the dataset's UTC day, including its baseline.
+    const asOf = (data.metadata.generated_at || "").slice(0, 10);
+    const end = Date.parse(asOf || series[series.length - 1]?.date);
+    const points = days === null ? series : series.filter((p) => {
+      const age = end - Date.parse(p.date);
+      return age >= 0 && age <= days * DAY_MS;
+    });
     if (!points.length) {
       return `<svg width="${w}" height="${h}" role="img" aria-label="${t("noHistory")}"><line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="var(--ars-rule)" stroke-dasharray="3 3"/></svg>`;
     }
     const stars = points.map((p) => p.stars);
     const min = Math.min(...stars), max = Math.max(...stars);
     const range = max - min || 1;
-    const step = points.length > 1 ? w / (points.length - 1) : 0;
-    const coords = stars.map((s, i) => [i * step, h - 3 - ((s - min) / range) * (h - 6)]);
+    const start = Date.parse(points[0].date);
+    const span = Date.parse(points[points.length - 1].date) - start;
+    const coords = points.map((p) => [
+      span ? w * (Date.parse(p.date) - start) / span : w / 2,
+      h - 3 - ((p.stars - min) / range) * (h - 6),
+    ]);
     const poly = coords.map((c) => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
     const last = coords[coords.length - 1];
     const item = (data.items.find((it) => it.repo === repo) || {});
     const trendId = (item.trend || {}).id || "steady";
     const color = trendId === "hot" ? "var(--ars-ember)" : trendId === "rising" ? "var(--ars-teal)" : "var(--ars-faint)";
-    const label = `${repo}: ${min}→${max} ⭐ (${points.length}d)`;
+    const label = `${repo}: ${stars[0]}→${stars[stars.length - 1]} ⭐ (${span / DAY_MS}d)`;
     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
       <title>${esc(label)}</title>
       <polyline points="${poly}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
@@ -791,11 +803,12 @@
     const points = (hist.series && hist.series[repo]) || [];
     if (points.length < 2) return "";
     const first = points[0], last = points[points.length - 1];
+    const delta = last.stars - first.stars;
     return `<div class="drawer-field">
       <div class="lbl">${t("drHistory")} (${esc(first.date)} → ${esc(last.date)})</div>
       <div class="drawer-spark-box">
-        ${sparkline(repo, 410, 56)}
-        <div class="drawer-spark-meta"><span>${fmt(first.stars)} ★</span><span>→</span><b>${fmt(last.stars)} ★ (+${fmt(Math.max(0, last.stars - first.stars))})</b></div>
+        ${sparkline(repo, 410, 56, null)}
+        <div class="drawer-spark-meta"><span>${fmt(first.stars)} ★</span><span>→</span><b>${fmt(last.stars)} ★ (${delta >= 0 ? "+" : ""}${fmt(delta)})</b></div>
       </div>
     </div>`;
   }
